@@ -380,8 +380,8 @@ if (lightbox) lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) 
 const heroVideo = document.getElementById('heroVideo');
 if (heroVideo){
   const heroClips = [
-    'assets/showcase.mp4?v=20261126k',
-    'assets/showcase-alt.mp4?v=20261126k'
+    'assets/showcase.mp4?v=20261126m',
+    'assets/showcase-alt.mp4?v=20261126m'
   ];
   let heroClipIndex = 0;
   heroVideo.addEventListener('ended', ()=>{
@@ -591,7 +591,9 @@ function showJourneyNote(index){
   if (!note || !journeyTip) return;
   journeyPoints.forEach((p, i)=> p.classList.toggle('active', i === index));
   journeyNotes.forEach((n, i)=> n.classList.toggle('active', i === index));
-  journeyTip.textContent = note.textContent.replace(/\s+/g, ' ').trim();
+  const noteTitle = note.querySelector('b');
+  const noteBody = note.querySelector('span');
+  journeyTip.textContent = ((noteTitle ? noteTitle.textContent : '') + ' — ' + (noteBody ? noteBody.textContent : '')).replace(/\s+/g, ' ').trim();
   journeyTip.classList.add('show');
 }
 journeyPoints.forEach((point, i)=>{
@@ -612,26 +614,32 @@ journeyNotes.forEach((note, i)=>{
 /* ---------- interactive version comparison ---------- */
 const versionPairs = [
   {
-    before: 'assets/v2-home.png?v=20261126k',
-    after: 'assets/v3-home.png?v=20261126k',
-    beforeCap: '2.0 · 首页',
-    afterCap: '3.0 · 设备',
+    before: 'assets/v2-home.png?v=20261126m',
+    after: 'assets/v3-home.png?v=20261126m',
+    beforeCapZh: '2.0 · 首页',
+    beforeCapEn: '2.0 · Home',
+    afterCapZh: '3.0 · 设备',
+    afterCapEn: '3.0 · Devices',
     zh: '2.0 把收纳列表、到期提醒和分类入口堆在一屏；3.0 以设备联动为首页，直接看到地图、定位和物品导航。删除了到期提醒、社区、成就等与「找回」无关的功能。',
     en: '2.0 stacked storage lists, expiry reminders and category entries into one screen; 3.0 opens on device linking with map, location and item navigation. Expiry reminders, community, achievements and other storage-only functions are gone.'
   },
   {
-    before: 'assets/v2-function.png?v=20261126k',
-    after: 'assets/v3-sound.png?v=20261126k',
-    beforeCap: '2.0 · 功能中心',
-    afterCap: '3.0 · 声音',
+    before: 'assets/v2-function.png?v=20261126m',
+    after: 'assets/v3-sound.png?v=20261126m',
+    beforeCapZh: '2.0 · 功能中心',
+    beforeCapEn: '2.0 · Features',
+    afterCapZh: '3.0 · 声音',
+    afterCapEn: '3.0 · Sound',
     zh: '2.0 用一个功能中心收纳消息聊天、社区动态、成就等级、到期提醒和安装到桌面；3.0 直接把声音呼唤做成一级页面：输入物品名、一键呼唤、语音呼唤和自定义都在这里。',
     en: '2.0 hid everything in a function grid: chat, community, achievements, expiry reminders and install prompts. 3.0 makes voice calling a first-class page: name an item, call it, use voice, or customise the command.'
   },
   {
-    before: 'assets/v2-me.png?v=20261126k',
-    after: 'assets/v3-me.png?v=20261126k',
-    beforeCap: '2.0 · 我的',
-    afterCap: '3.0 · 我的',
+    before: 'assets/v2-me.png?v=20261126m',
+    after: 'assets/v3-me.png?v=20261126m',
+    beforeCapZh: '2.0 · 我的',
+    beforeCapEn: '2.0 · Me',
+    afterCapZh: '3.0 · 我的',
+    afterCapEn: '3.0 · Me',
     zh: '2.0 的「我的」主要是昵称、联系方式和个性签名；3.0 把界面设置、通知中心、账号安全、修改密码和使用指南集中起来，去掉了与找回物品无关的个人资料展示。',
     en: '2.0 profile focused on nickname, contact and signature. 3.0 groups interface settings, notifications, account security, password and guide, removing profile fields unrelated to finding things.'
   }
@@ -647,16 +655,24 @@ function setVersionPair(index){
   if (!pair || !versionBefore || !versionAfter) return;
   versionBefore.src = pair.before;
   versionAfter.src = pair.after;
-  versionBefore.alt = pair.beforeCap;
-  versionAfter.alt = pair.afterCap;
+  versionBefore.alt = pair.beforeCapZh;
+  versionAfter.alt = pair.afterCapZh;
   versionBefore.animate([{opacity:.35},{opacity:1}], {duration:220, easing:'ease-out'});
   versionAfter.animate([{opacity:.35},{opacity:1}], {duration:220, easing:'ease-out'});
-  if (versionBeforeCap) versionBeforeCap.textContent = pair.beforeCap;
-  if (versionAfterCap) versionAfterCap.textContent = pair.afterCap;
+  if (versionBeforeCap){
+    versionBeforeCap.dataset.zh = pair.beforeCapZh;
+    versionBeforeCap.dataset.en = pair.beforeCapEn;
+    versionBeforeCap.textContent = currentLang === 'zh' ? pair.beforeCapZh : pair.beforeCapEn;
+  }
+  if (versionAfterCap){
+    versionAfterCap.dataset.zh = pair.afterCapZh;
+    versionAfterCap.dataset.en = pair.afterCapEn;
+    versionAfterCap.textContent = currentLang === 'zh' ? pair.afterCapZh : pair.afterCapEn;
+  }
   if (versionCopy){
-    versionCopy.textContent = pair.zh;
     versionCopy.dataset.zh = pair.zh;
     versionCopy.dataset.en = pair.en;
+    versionCopy.textContent = currentLang === 'zh' ? pair.zh : pair.en;
   }
   versionTabs.forEach((tab, i)=>{
     const on = i === index;
